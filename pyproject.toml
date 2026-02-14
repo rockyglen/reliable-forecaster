@@ -1,0 +1,24 @@
+[project]
+name = "reliable-forecaster"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "confluent-kafka>=2.11.1",
+    "dotenv>=0.9.9",
+    "evidently>=0.4.0",
+    "hopsworks[python]>=4.6.4",
+    "lightgbm>=4.6.0",
+    "mlflow>=3.9.0",
+    "pandas>=2.3.3",
+    "pandera>=0.29.0",
+    "prefect>=3.6.17",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src", "workflows"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

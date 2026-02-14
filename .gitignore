@@ -1,0 +1,57 @@
+# --- Python ---
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.python-version
+
+# --- Environments & Secrets ---
+.venv/
+venv/
+ENV/
+.env
+
+# --- Data & Local Artifacts ---
+data/
+*.csv
+*.parquet
+rossmann_model/
+*.pkl
+*.joblib
+
+# --- Monitoring & Reports ---
+*.html
+drift_report.html
+
+# --- Terraform ---
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+
+# --- MLOps Tools (Prefect, MLflow) ---
+.prefect/
+mlruns/
+lightning_logs/
+
+# --- IDEs & Editor Temp Files ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+**/Thumbs.db
+
+# --- Testing ---
+.ipynb_checkpoints
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/

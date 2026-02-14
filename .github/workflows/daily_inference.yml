@@ -1,0 +1,36 @@
+name: Daily Rossmann Forecast
+
+# 1. When should this run?
+on:
+  schedule:
+    - cron: '0 2 * * *' # Runs at 2:00 AM UTC every day
+  workflow_dispatch:    # Adds a manual "Run workflow" button in the GitHub UI
+
+jobs:
+  predict:
+    runs-on: ubuntu-latest # The free cloud server type
+    
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 🛠️ Install 'uv'
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - name: 🐍 Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Assuming you have a pyproject.toml or requirements.txt
+      # If not, you can replace 'uv sync' with 'uv pip install hopsworks prefect pandas lightgbm joblib'
+      - name: 📦 Install Dependencies
+        run: uv sync 
+
+      - name: 🚀 Run Inference Pipeline
+        env:
+          # This pulls your secret key securely from GitHub
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+        run: uv run python workflows/inference_pipeline.py
