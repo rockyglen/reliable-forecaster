@@ -2,8 +2,8 @@ name: Daily Rossmann Forecast
 
 # 1. When should this run?
 on:
-  schedule:
-    - cron: '0 2 * * *' # Runs at 2:00 AM UTC every day
+  # schedule:
+  #   - cron: '0 2 * * *' # Runs at 2:00 AM UTC every day
   workflow_dispatch:    # Adds a manual "Run workflow" button in the GitHub UI
 
 jobs:
